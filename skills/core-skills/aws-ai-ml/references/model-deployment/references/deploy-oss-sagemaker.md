@@ -169,7 +169,7 @@ Cell 2:
 - `[TRAINING_JOB_NAME]` → Training job name (used to look up JumpStart model ID from tags)
 - `[ROLE_ARN]` → IAM execution role ARN
 - `[ENDPOINT_NAME]` → Name for the endpoint (agent should generate a reasonable default)
-- `[ACCEPT_EULA]` → **Meta/Llama models only.** Set to `True` if the user accepted the license in Step 4 of the main workflow. For all other models (Apache 2.0, MIT, Qwen License, etc.), remove the `ACCEPT_EULA` variable and the `model_builder.accept_eula` line entirely — they do not apply and must not appear in the generated code.
+- `ACCEPT_EULA` → a real `bool` (not a `[...]` placeholder). It defaults to `False` — the safe value. **Meta/Llama models only:** set it to `True` only after the user accepted the license in Step 4 of the main workflow. For all other models (Apache 2.0, MIT, Qwen License, etc.), remove the `ACCEPT_EULA` variable and the `model_builder.accept_eula` line entirely — they do not apply and must not appear in the generated code. Never wrap the value in brackets: `[False]` is a non-empty list and is truthy in Python, which would silently auto-accept the license.
 
 ### Step 7: Confirm EULA Acceptance (Meta/Llama models only)
 
